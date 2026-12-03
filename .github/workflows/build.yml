@@ -26,15 +26,15 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platforms;android-35 build-tools;35.0.0'
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract Android project
-        run: unzip -q WMouseXPAndroid-source.zip -d .
+      - name: Extract project
+        run: unzip -o WMouseXPAndroid-source.zip -d .
 
       - name: Build APK
         run: gradle -p WMouseXPAndroid assembleDebug
